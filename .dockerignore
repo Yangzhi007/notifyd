@@ -1,0 +1,9 @@
+notifyd
+notifyd.exe
+notifyd-linux-*
+*.log
+*.err
+data/
+data-test/
+.env
+.git

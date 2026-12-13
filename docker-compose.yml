@@ -1,0 +1,25 @@
+services:
+  notifyd:
+    build:
+      context: .
+      args:
+        # 国内拉不到 Docker Hub 时，填镜像站前缀
+        BASE_IMAGE: ${BASE_IMAGE:-golang:1.26-alpine}
+    image: notifyd:1.0
+    container_name: notifyd
+    restart: unless-stopped
+    ports:
+      # 宿主机端口撞了就改 .env 里的 NOTIFY_PORT
+      - "${NOTIFY_PORT:-8080}:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      # 留空自动生成到 ./data/admin_token.txt
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+      RETENTION_DAYS: "${RETENTION_DAYS:-0}"
+      MAX_MESSAGES: "${MAX_MESSAGES:-5000}"
+      # 手机推送：留空自动生成 ./data/vapid.pem
+      VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
+      VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:admin@example.com}"
+      # 不想用手机推送就设成 1
+      PUSH_DISABLED: "${PUSH_DISABLED:-0}"

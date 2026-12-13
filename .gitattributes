@@ -1,0 +1,8 @@
+# 统一换行：源码和脚本在 Linux 上必须是 LF，否则容器里跑不起来
+* text=auto
+*.go   text eol=lf
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+*.ps1  text eol=crlf
