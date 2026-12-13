@@ -17,6 +17,7 @@ import (
 	"strings"
 	"syscall"
 	"time"
+	_ "time/tzdata" // 把时区库编进二进制，scratch 镜像里也能按 TZ 显示本地时间
 )
 
 var version = "1.0.0"

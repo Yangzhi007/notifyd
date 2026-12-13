@@ -7,8 +7,8 @@ ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local \
     GOFLAGS=-trimpath
 
-# 根证书给 Web Push 的 HTTPS 用；tzdata 让消息时间显示成本地时区
-RUN apk add --no-cache ca-certificates tzdata
+# 根证书给 Web Push 的 HTTPS 用（时区库已编进二进制，不用装 tzdata）
+RUN apk add --no-cache ca-certificates
 
 COPY go.mod ./
 COPY *.go ./
@@ -21,9 +21,6 @@ FROM scratch
 
 COPY --from=build /out/notifyd /notifyd
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
-# scratch 里没有时区库，不拷这两行所有消息时间都会变成 UTC
-COPY --from=build /usr/share/zoneinfo /usr/share/zoneinfo
-COPY --from=build /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
 ENV DATA_DIR=/data \
     LISTEN=:8080 \
