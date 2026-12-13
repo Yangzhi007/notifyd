@@ -14,6 +14,8 @@ services:
     volumes:
       - ./data:/data
     environment:
+      # 消息时间按这个时区显示
+      TZ: "${TZ:-Asia/Shanghai}"
       # 留空自动生成到 ./data/admin_token.txt
       ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
       RETENTION_DAYS: "${RETENTION_DAYS:-0}"

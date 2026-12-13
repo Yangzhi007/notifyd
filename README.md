@@ -36,6 +36,7 @@ docker compose logs -f --tail=50
 | 基础镜像 | 构建用 `golang:1.26-alpine`，运行用 `scratch`，镜像里只有二进制和根证书 |
 | 端口 | 容器内固定 8080，宿主机由 `NOTIFY_PORT` 控制 |
 | 数据 | `/data` 挂载到 `./data`，三个文件：`journal.ndjson`、`admin_token.txt`、`vapid.pem` |
+| 时区 | 镜像内置 tzdata，默认 `TZ=Asia/Shanghai`，消息时间按这个时区显示 |
 | 健康检查 | 二进制自带 `-healthcheck`，镜像里不需要 shell 和 curl |
 | 重启 | `unless-stopped` |
 | 构建联网 | **零依赖，`go build` 全程不下载模块**，只要拉到基础镜像就能构建 |
