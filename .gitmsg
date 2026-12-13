@@ -1,5 +1,0 @@
-时区库编进二进制，构建阶段少装一个包
-
-scratch 镜像没有 zoneinfo，之前靠 apk 装 tzdata 再拷目录。
-改成 import time/tzdata，时区数据随二进制走，构建时关于
-时区的网络操作全部消失，只剩 ca-certificates 一个包。
